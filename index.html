@@ -1340,11 +1340,12 @@
         <div class="scene-snow-rim"></div>
         <div class="frame-cracker left" id="frameCrackerLeft" title="点击点燃左侧鞭炮"></div>
         <div class="frame-cracker right" id="frameCrackerRight" title="点击点燃右侧鞭炮"></div>
-        <video class="scene-video" id="sceneVideo" src="assets/bg_video.mp4" poster="assets/video_poster.jpg" muted playsinline webkit-playsinline="true" x5-playsinline="true" x5-video-player-type="h5-page" x5-video-orientation="portraint" preload="auto"></video>
+        <video class="scene-video" id="sceneVideo" src="assets/bg_video.mp4" poster="assets/video_poster.jpg" playsinline webkit-playsinline="true" x5-playsinline="true" x5-video-player-type="h5-page" x5-video-orientation="portraint" preload="auto"></video>
         <img class="scene-final-img" id="sceneFinalImg" src="assets/bg.jpg" alt="丁未羊年瑞雪迎春全家福" />
         <div class="scene-badges">
           <span class="scene-pill" id="skyHintPill">✨ 轻点画面放烟花</span>
           <div class="scene-right-pills">
+            <button class="scene-pill" id="skipVideoBtn" type="button" style="display:none;">⏭️ 跳过听拜年</button>
             <button class="scene-pill" id="replayVideoBtn" type="button" style="display:none;">🔄 重播动画</button>
             <button class="scene-pill" id="fullImgBtn" type="button">🎬 看大屏</button>
           </div>
@@ -1460,13 +1461,13 @@
 
   <!-- ==================== VIDEO / ARTWORK FULLSCREEN LIGHTBOX ==================== -->
   <div class="modal-backdrop" id="lightboxModal">
-    <video class="lightbox-img" id="lightboxVideo" src="assets/bg_video.mp4" poster="assets/video_poster.jpg" muted playsinline webkit-playsinline="true" x5-playsinline="true" x5-video-player-type="h5-page" preload="metadata" style="display:none;"></video>
+    <video class="lightbox-img" id="lightboxVideo" src="assets/bg_video.mp4" poster="assets/video_poster.jpg" playsinline webkit-playsinline="true" x5-playsinline="true" x5-video-player-type="h5-page" preload="metadata" style="display:none;"></video>
     <img class="lightbox-img" id="lightboxImg" src="assets/bg.jpg" alt="丁未羊年瑞雪迎春全家福大图" style="display:none;" />
   </div>
 
 <script>
 (() => {
-  const SILENT_M4A_DATA_URI = "data:audio/mp4;base64,AAAAHGZ0eXBNNEEgAAAAAE00QSBtcDQyaXNvbQAAAz5tb292AAAAbG12aGQAAAAA51fNqedXzakAAC7gAAAMAAABAAABAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAB0HRyYWsAAABcdGtoZAAAAAfnV82p51fNqQAAAAEAAAAAAAAMAAAAAAAAAAAAAAAAAAEAAAAAAQAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAWxtZGlhAAAAIG1kaGQAAAAA51fNqedXzakAAC7gAAAMAAAAAAAAAAAiaGRscgAAAAAAAAAAc291bgAAAAAAAAAAAAAAAAAAAAABIm1pbmYAAAAQc21oZAAAAAAAAAAAAAAAJGRpbmYAAAAcZHJlZgAAAAAAAAABAAAADHVybCAAAAABAAAA5nN0YmwAAAB2c3RzZAAAAAAAAAABAAAAZm1wNGEAAAAAAAAAAQAAAAAAAAAAAAIAEAAAAAAu4AAAAAAAM2VzZHMAAAAAA4CAgCIAAAAEgICAFEAUABgAAAAAAAAAPoAFgICAAhSIBoCAgAECAAAAD3NidGQAAAAASTE2AAAAGHN0dHMAAAAAAAAAAQAAAAMAAAQAAAAAHHN0c2MAAAAAAAAAAQAAAAEAAAADAAAAAQAAACBzdHN6AAAAAAAAAAAAAAADAAAABAAAAAQAAAAEAAAAFHN0Y28AAAAAAAAAAQAAEAAAAAD6dWR0YQAAAPJtZXRhAAAAAAAAACJoZGxyAAAAAAAAAABtZGlyYXBwbAAAAAAAAAAAAAAAAADEaWxzdAAAALwtLS0tAAAAHG1lYW4AAAAAY29tLmFwcGxlLmlUdW5lcwAAABRuYW1lAAAAAGlUdW5TTVBCAAAAhGRhdGEAAAABAAAAACAwMDAwMDAwMCAwMDAwMDg0MCAwMDAwMDE2OCAwMDAwMDAwMDAwMDAwMjU4IDAwMDAwMDAwIDAwMDAwMDAwIDAwMDAwMDAwIDAwMDAwMDAwIDAwMDAwMDAwIDAwMDAwMDAwIDAwMDAwMDAwIDAwMDAwMDAwAAAMnmZyZWUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAUbWRhdADQAAcA0AAHANAABw==";
+  const SILENT_M4A_DATA_URI = "data:audio/mp4;base64,AAAAHGZ0eXBNNEEgAAAAAE00QSBtcDQyaXNvbQAAAz5tb292AAAAbG12aGQAAAAA51fdXedX3V0AAC7gAAAMAAABAAABAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAB0HRyYWsAAABcdGtoZAAAAAfnV91d51fdXQAAAAEAAAAAAAAMAAAAAAAAAAAAAAAAAAEAAAAAAQAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAWxtZGlhAAAAIG1kaGQAAAAA51fdXedX3V0AAC7gAAAMAAAAAAAAAAAiaGRscgAAAAAAAAAAc291bgAAAAAAAAAAAAAAAAAAAAABIm1pbmYAAAAQc21oZAAAAAAAAAAAAAAAJGRpbmYAAAAcZHJlZgAAAAAAAAABAAAADHVybCAAAAABAAAA5nN0YmwAAAB2c3RzZAAAAAAAAAABAAAAZm1wNGEAAAAAAAAAAQAAAAAAAAAAAAIAEAAAAAAu4AAAAAAAM2VzZHMAAAAAA4CAgCIAAAAEgICAFEAUABgAAAAAAAAAPoAFgICAAhSIBoCAgAECAAAAD3NidGQAAAAASTE2AAAAGHN0dHMAAAAAAAAAAQAAAAMAAAQAAAAAHHN0c2MAAAAAAAAAAQAAAAEAAAADAAAAAQAAACBzdHN6AAAAAAAAAAAAAAADAAAABAAAAAQAAAAEAAAAFHN0Y28AAAAAAAAAAQAAEAAAAAD6dWR0YQAAAPJtZXRhAAAAAAAAACJoZGxyAAAAAAAAAABtZGlyYXBwbAAAAAAAAAAAAAAAAADEaWxzdAAAALwtLS0tAAAAHG1lYW4AAAAAY29tLmFwcGxlLmlUdW5lcwAAABRuYW1lAAAAAGlUdW5TTVBCAAAAhGRhdGEAAAABAAAAACAwMDAwMDAwMCAwMDAwMDg0MCAwMDAwMDE2OCAwMDAwMDAwMDAwMDAwMjU4IDAwMDAwMDAwIDAwMDAwMDAwIDAwMDAwMDAwIDAwMDAwMDAwIDAwMDAwMDAwIDAwMDAwMDAwIDAwMDAwMDAwIDAwMDAwMDAwAAAMnmZyZWUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAUbWRhdADQAAcA0AAHANAABw==";
 
   const COUPLETS = [
     { banner: "喜气洋洋", right: "瑞雪纷飞辞旧岁", left: "吉羊欢跃贺新春", name: "瑞雪吉羊版" },
@@ -1500,6 +1501,7 @@
     opened: false,
     bgmWanted: true,
     bgmPlaying: false,
+    videoSoundWanted: true,
     voiceSpeaking: false,
     largeFont: false,
     snowIdx: 1
@@ -1559,56 +1561,119 @@
   document.getElementById("bgAmbient").style.backgroundImage = "url('assets/bg.jpg')";
   const sceneVideo = document.getElementById("sceneVideo");
   const sceneFinalImg = document.getElementById("sceneFinalImg");
+  const skipVideoBtn = document.getElementById("skipVideoBtn");
   const replayVideoBtn = document.getElementById("replayVideoBtn");
   const fullImgBtn = document.getElementById("fullImgBtn");
   const lightboxVideo = document.getElementById("lightboxVideo");
   const lightboxImg = document.getElementById("lightboxImg");
   let videoFrozen = false;
+  let videoPhaseToken = 0;
+  let pendingVoicePromise = null;
+  let postVideoTimer = null;
 
-  function freezeOnOriginalImage() {
+  function pauseBgmSilently() {
+    try { audioBgm.pause(); } catch (_) {}
+    state.bgmPlaying = false;
+  }
+
+  function finishVideoAndStartGreeting(immediateVoice = false) {
     if (videoFrozen) return;
     videoFrozen = true;
+    const token = ++videoPhaseToken;
+    try { sceneVideo.pause(); } catch (_) {}
     sceneFinalImg.classList.add("frozen");
+    skipVideoBtn.style.display = "none";
     replayVideoBtn.style.display = "inline-flex";
     fullImgBtn.textContent = "🖼️ 看大图";
+
+    if (state.bgmWanted) {
+      startBgm(0.30);
+    } else {
+      updateMusicUI();
+    }
+    updateVoiceUI(false);
+
+    const vp = pendingVoicePromise || Promise.resolve(null);
+    if (immediateVoice) {
+      triggerBothCrackersVisualOnly();
+      launchFireworkSalvo(4);
+      vp.then((url) => {
+        if (state.opened && videoFrozen && token === videoPhaseToken) {
+          playVoiceGreeting(url);
+        }
+      });
+    } else {
+      playFirecrackerClip();
+      triggerBothCrackersVisualOnly();
+      launchFireworkSalvo(4);
+      clearTimeout(postVideoTimer);
+      postVideoTimer = setTimeout(() => {
+        vp.then((url) => {
+          if (state.opened && videoFrozen && token === videoPhaseToken) {
+            playVoiceGreeting(url);
+          }
+        });
+      }, 1150);
+    }
   }
 
   function startSceneVideoFromBeginning() {
     videoFrozen = false;
+    videoPhaseToken++;
+    clearTimeout(postVideoTimer);
+    stopVoiceGreeting();
+    pauseBgmSilently();
+    try { audioSfx.pause(); audioSfx.currentTime = 0; } catch (_) {}
+
     sceneFinalImg.classList.remove("frozen");
+    skipVideoBtn.style.display = "inline-flex";
     replayVideoBtn.style.display = "none";
     fullImgBtn.textContent = "🎬 看大屏";
+    updateMusicUI();
+    updateVoiceUI(false);
+
     try {
-      sceneVideo.muted = true;
-      sceneVideo.defaultMuted = true;
+      sceneVideo.muted = !state.videoSoundWanted;
+      sceneVideo.volume = 1.0;
       sceneVideo.currentTime = 0;
       const vp = sceneVideo.play();
-      if (vp && vp.catch) vp.catch(() => {});
+      if (vp && vp.then) {
+        vp.then(() => updateMusicUI()).catch(() => {
+          sceneVideo.muted = true;
+          sceneVideo.play().catch(() => {});
+          updateMusicUI();
+        });
+      }
     } catch (_) {}
   }
 
   function ensureSceneVideoPlaying() {
     if (videoFrozen) return;
     try {
-      sceneVideo.muted = true;
-      sceneVideo.defaultMuted = true;
+      sceneVideo.muted = !state.videoSoundWanted;
       if (sceneVideo.paused) {
         const vp = sceneVideo.play();
         if (vp && vp.catch) vp.catch(() => {});
       }
+      updateMusicUI();
     } catch (_) {}
   }
 
-  sceneVideo.addEventListener("ended", freezeOnOriginalImage);
+  sceneVideo.addEventListener("ended", () => finishVideoAndStartGreeting(false));
   sceneVideo.addEventListener("timeupdate", () => {
     if (!videoFrozen && sceneVideo.duration && isFinite(sceneVideo.duration) && sceneVideo.currentTime >= sceneVideo.duration - 0.18) {
-      freezeOnOriginalImage();
+      finishVideoAndStartGreeting(false);
     }
+  });
+  skipVideoBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    finishVideoAndStartGreeting(true);
+    showToast("🔊 已定格全家福，正在为您播报专属拜年！");
   });
   replayVideoBtn.addEventListener("click", (e) => {
     e.stopPropagation();
     startSceneVideoFromBeginning();
-    showToast("🎬 正在重播拜年动画，播完后定格全家福！");
+    showToast("🎬 正在重播有声贺岁动画，播完再响拜年祝福！");
   });
 
   function makeLanternSVG(char, idSuffix) {
@@ -1779,6 +1844,13 @@
   }
 
   function updateMusicUI() {
+    if (state.opened && !videoFrozen) {
+      const soundOn = state.videoSoundWanted && !sceneVideo.muted;
+      musicDiscBtn.classList.toggle("playing", soundOn);
+      musicDiscBtn.classList.toggle("muted", !soundOn);
+      musicPillText.textContent = soundOn ? "动画有声" : "动画静音";
+      return;
+    }
     const playing = state.bgmPlaying && !audioBgm.paused;
     musicDiscBtn.classList.toggle("playing", playing);
     musicDiscBtn.classList.toggle("muted", !playing);
@@ -1788,6 +1860,13 @@
   function updateVoiceUI(speaking) {
     state.voiceSpeaking = speaking;
     voiceStatusPill.classList.toggle("speaking", speaking);
+    if (state.opened && !videoFrozen && !speaking) {
+      voiceStatusLabel.textContent = "稍后播报";
+      replayVoiceIcon.textContent = "🔊";
+      replayVoiceText.textContent = "跳过动画，立即听拜年语音";
+      highlightBlessingLine(-1);
+      return;
+    }
     voiceStatusLabel.textContent = speaking ? "播报中" : "听语音";
     replayVoiceIcon.textContent = speaking ? "⏹️" : "🔊";
     replayVoiceText.textContent = speaking ? "暂停语音播报" : "再听一遍语音拜年";
@@ -1836,6 +1915,13 @@
 
   function toggleBgm() {
     ensureWebAudio();
+    if (state.opened && !videoFrozen) {
+      state.videoSoundWanted = !state.videoSoundWanted;
+      sceneVideo.muted = !state.videoSoundWanted;
+      updateMusicUI();
+      showToast(state.videoSoundWanted ? "🔊 已开启贺岁动画原声" : "🔇 已静音贺岁动画");
+      return;
+    }
     if (state.bgmPlaying && !audioBgm.paused) {
       state.bgmWanted = false;
       state.bgmPlaying = false;
@@ -1911,59 +1997,49 @@
     highlightBlessingLine(idx);
   });
 
-  // Synchronously unlock ALL 3 audio channels inside the relative's tap!
+  function silentPrimeAudio(el, srcUrl) {
+    try {
+      el.muted = true;
+      if (el.getAttribute("data-src") !== srcUrl) {
+        el.src = srcUrl;
+        el.setAttribute("data-src", srcUrl);
+      }
+      const p = el.play();
+      if (p && p.then) {
+        p.then(() => {
+          el.pause();
+          el.currentTime = 0;
+          el.muted = false;
+        }).catch(() => {
+          el.muted = false;
+        });
+      }
+    } catch (_) {}
+  }
+
+  // Synchronously unlock ALL 3 audio channels SILENTLY inside the tap so video plays first with its own sound,
+  // and BGM + firecrackers + personalized male voice start automatically when the video ends!
   function unlockAndEnterWithRole(roleKey) {
     state.roleKey = roleKey;
     const prof = currentProfile();
     if (!prof) return;
     renderProfileContent();
     ensureWebAudio();
-    startSceneVideoFromBeginning();
 
-    // Start fetching & decrypting voice IMMEDIATELY in parallel with firecracker intro
-    const voicePromise = loadDecryptedVoiceDataUrl(prof).catch(() => null);
+    // Pre-fetch & decrypt the relative's male voice silently while they watch the video
+    pendingVoicePromise = loadDecryptedVoiceDataUrl(prof).catch(() => null);
 
     if (!audioUnlocked) {
       audioUnlocked = true;
-      startBgm(0.32);
-      playFirecrackerClip();
-      // Synchronously prime audioVoice with valid silent AAC data URI inside user tap!
-      try {
-        audioVoice.muted = true;
-        audioVoice.src = SILENT_M4A_DATA_URI;
-        const vp = audioVoice.play();
-        if (vp && vp.then) {
-          vp.then(() => {
-            audioVoice.pause();
-            audioVoice.currentTime = 0;
-            audioVoice.muted = false;
-          }).catch(() => {
-            audioVoice.muted = false;
-          });
-        }
-      } catch (_) {}
-    } else {
-      stopVoiceGreeting();
-      if (state.bgmWanted) startBgm(0.32);
-      playFirecrackerClip();
+      silentPrimeAudio(audioBgm, "assets/bgm_cny.m4a");
+      silentPrimeAudio(audioSfx, "assets/sfx_firecracker.m4a");
+      silentPrimeAudio(audioVoice, SILENT_M4A_DATA_URI);
     }
 
-    const enterToken = ++voiceToken;
     state.opened = true;
     document.getElementById("coverOverlay").classList.add("opened");
     window.scrollTo({ top: 0, behavior: "instant" });
-
-    setTimeout(() => {
-      triggerBothCrackersVisualOnly();
-      launchFireworkSalvo(4);
-    }, 220);
-
-    const delayPromise = new Promise(resolve => setTimeout(resolve, 1450));
-    Promise.all([delayPromise, voicePromise]).then(([, voiceDataUrl]) => {
-      if (state.opened && enterToken === voiceToken) {
-        playVoiceGreeting(voiceDataUrl);
-      }
-    });
+    startSceneVideoFromBeginning();
   }
 
   document.addEventListener("WeixinJSBridgeReady", () => {
@@ -2330,9 +2406,13 @@
   });
 
   document.getElementById("switchRoleTopBtn").addEventListener("click", () => {
+    videoPhaseToken++;
+    clearTimeout(postVideoTimer);
     stopVoiceGreeting();
+    pauseBgmSilently();
     try { sceneVideo.pause(); } catch (_) {}
     state.opened = false;
+    updateMusicUI();
     relationGrid.querySelectorAll(".relation-btn").forEach(b => {
       b.classList.toggle("chosen", b.getAttribute("data-role") === state.roleKey);
     });
@@ -2342,6 +2422,11 @@
   musicDiscBtn.addEventListener("click", toggleBgm);
 
   function toggleVoiceReplay() {
+    if (!videoFrozen) {
+      finishVideoAndStartGreeting(true);
+      showToast("🔊 已定格全家福，正在为您播报专属拜年！");
+      return;
+    }
     if (state.voiceSpeaking) {
       stopVoiceGreeting();
       showToast("⏹️ 已暂停语音拜年");
@@ -2432,7 +2517,9 @@
       lightboxImg.style.display = "none";
       lightboxVideo.style.display = "block";
       try {
-        lightboxVideo.muted = true;
+        sceneVideo.pause();
+        lightboxVideo.muted = !state.videoSoundWanted;
+        lightboxVideo.volume = 1.0;
         lightboxVideo.currentTime = sceneVideo.currentTime || 0;
         const p = lightboxVideo.play();
         if (p && p.catch) p.catch(() => {});
@@ -2442,10 +2529,19 @@
   lightboxVideo.addEventListener("ended", () => {
     lightboxVideo.style.display = "none";
     lightboxImg.style.display = "block";
+    finishVideoAndStartGreeting(false);
   });
   lightboxModal.addEventListener("click", () => {
     lightboxModal.classList.remove("open");
+    const t = lightboxVideo.currentTime || 0;
     try { lightboxVideo.pause(); } catch (_) {}
+    if (!videoFrozen) {
+      try {
+        sceneVideo.currentTime = t;
+        sceneVideo.muted = !state.videoSoundWanted;
+        sceneVideo.play().catch(() => {});
+      } catch (_) {}
+    }
   });
 
   const fortuneModal = document.getElementById("fortuneModal");
